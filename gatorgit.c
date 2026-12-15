@@ -139,19 +139,16 @@ const char* go_gator = "GOLDEN GATOR!";
 
 int is_commit_msg_ok(const char* msg) {
     // Check if the message contains "GOLDEN GATOR!" (without using standard string functions)
-    const char* p = msg;
-    int i = 0;
-
-    while (*p) {
-        if (*p == go_gator[i]) {
+    // Try every start position so a partial match (e.g. "GGOLDEN GATOR!")
+    // does not skip over the real one.
+    for (const char* start = msg; *start; start++) {
+        int i = 0;
+        while (go_gator[i] != '\0' && start[i] == go_gator[i]) {
             i++;
-            if (go_gator[i] == '\0') {
-                return 1;  // Found the complete string
-            }
-        } else {
-            i = 0;  // Reset if the sequence breaks
         }
-        p++;
+        if (go_gator[i] == '\0') {
+            return 1;  // Found the complete string
+        }
     }
     return 0;  // Not found
 }
