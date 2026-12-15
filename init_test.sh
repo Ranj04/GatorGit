@@ -1,5 +1,6 @@
 #!/bin/bash
 echo "Running Test cases"
+failures=0
 # Step 0: Remove .gatorgit directory if it exists
 if [ -d ".gatorgit" ]; then
     rm -r .gatorgit
@@ -18,6 +19,7 @@ if [ -d ".gatorgit" ]; then
     echo "[OK] INIT TEST"
 else
     echo "[FAIL] INIT TEST"
+    failures=$((failures + 1))
 fi
 
 # Step 3: ADD Test
@@ -26,6 +28,7 @@ if grep -q "gatorgit.c" .gatorgit/.index; then
     echo "[OK] ADD TEST"
 else
     echo "[FAIL] ADD TEST"
+    failures=$((failures + 1))
 fi
 
 # Step 4: STATUS Test
@@ -34,6 +37,7 @@ if [ "$(./gatorgit status | sed -n '3p' | sed 's/^[[:space:]]*//')" = "gatorgit.
     echo "[OK] STATUS TEST"
 else
     echo "[FAIL] STATUS TEST"
+    failures=$((failures + 1))
 fi
 
 # Step 5: RM Test
@@ -42,6 +46,7 @@ if ! grep -q "gatorgit.c" .gatorgit/.index; then
     echo "[OK] RM TEST"
 else
     echo "[FAIL] RM TEST"
+    failures=$((failures + 1))
 fi
 
 # Step 6: COMMIT Test
@@ -52,8 +57,15 @@ if [ -f ".gatorgit/$latestId/.prev" ] && [ -f ".gatorgit/$latestId/.index" ] && 
     echo "[OK] COMMIT TEST"
 else
     echo "[FAIL] COMMIT TEST"
+    failures=$((failures + 1))
 fi
 
 # Remove .gatorgit directory and file gatorgit
 rm gatorgit
 rm -r .gatorgit
+
+if [ "$failures" -ne 0 ]; then
+    echo "$failures test(s) failed"
+    exit 1
+fi
+echo "All tests passed"
