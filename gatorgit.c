@@ -225,7 +225,7 @@ int gatorgit_status() {
     int file_count = 0;
 
     // Print the header
-    fprintf(stdout, "Tracked files:\n");
+    fprintf(stdout, "Tracked files:\n\n");
 
     // Read each line from the .index file
     while (fgets(line, sizeof(line), findex)) {
