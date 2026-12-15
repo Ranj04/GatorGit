@@ -1,0 +1,13 @@
+# Build output
+gatorgit
+*.o
+
+# Runtime data created by ./gatorgit init
+.gatorgit/
+
+# Editor and IDE settings
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
