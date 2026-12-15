@@ -173,7 +173,6 @@ int gatorgit_commit(const char* msg) {
     // Create the commit directory inside .gatorgit/
     char commit_dir[FILENAME_SIZE];
     sprintf(commit_dir, ".gatorgit/%s", commit_id);
-    printf("Creating directory: %s\n", commit_dir);  // Debug print
 
     // Use fs_mkdir to create the directory
     fs_mkdir(commit_dir);
@@ -191,7 +190,6 @@ int gatorgit_commit(const char* msg) {
 
         char dest[FILENAME_SIZE];
         sprintf(dest, "%s/%s", commit_dir, filename);
-        printf("Copying %s to %s\n", filename, dest);  // Debug print
 
         fs_cp(filename, dest);
     }
